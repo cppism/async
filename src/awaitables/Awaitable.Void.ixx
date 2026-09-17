@@ -1,0 +1,21 @@
+export module cppism.async:awaitables.Awaitable.Void;
+import :awaitables.Awaitable;
+import :states.State.Void;
+
+namespace cppism::async {
+
+template <>
+class Awaitable<void> : public AwaitableBase {
+public:
+  explicit Awaitable(std::shared_ptr<State<>> state) :
+      AwaitableBase(std::move(state)) {
+  }
+
+  void await_resume() {
+#ifdef CPPISM_TRACE
+    std::cout << "Awaitable::await_resume" << std::endl;
+#endif
+  }
+};
+
+}

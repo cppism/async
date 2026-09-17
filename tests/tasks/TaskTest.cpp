@@ -1,0 +1,53 @@
+#include <gtest/gtest.h>
+
+import std;
+import cppism.async;
+import cppism.async.tests;
+
+using cppism::async::Task;
+using cppism::async::tests::AwaitableBase;
+using cppism::async::tests::Executor;
+
+namespace {
+
+class Awaitable : public AwaitableBase<bool> {
+public:
+  explicit Awaitable(std::shared_ptr<Executor<bool>> executor) :
+      AwaitableBase(std::move(executor)) {
+  }
+
+  [[nodiscard]]
+  bool await_resume() const {
+    return _result;
+  }
+};
+
+class TaskTest : public testing::Test {
+protected:
+  std::shared_ptr<Executor<bool>> executor;
+  bool value;
+
+  void SetUp() override {
+    executor = std::make_shared<Executor<bool>>();
+    value = false;
+  }
+
+  Task<> testAsync() {
+    value = co_await getAsync();
+  }
+
+private:
+  [[nodiscard]]
+  Task<bool> getAsync() const {
+    Awaitable awaitable(executor);
+    co_return co_await awaitable;
+  }
+};
+
+TEST_F(TaskTest, ReturnsValue) {
+  testAsync();
+  executor->resume(true);
+  ASSERT_EQ(value, true);
+}
+
+}

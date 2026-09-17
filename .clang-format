@@ -1,0 +1,14 @@
+ColumnLimit: 120
+FixNamespaceComments: false
+
+AlignAfterOpenBracket: BlockIndent
+BreakTemplateDeclarations: Yes
+
+AllowShortFunctionsOnASingleLine: None
+PenaltyReturnTypeOnItsOwnLine: 999
+
+BreakConstructorInitializers: AfterColon
+PackConstructorInitializers: Never
+
+AllowShortLambdasOnASingleLine: Empty
+IndentCaseLabels: true
