@@ -32,20 +32,34 @@ protected:
     value = false;
   }
 
-  Task<> testAsync() {
+  Task<> returnAsync() {
     value = co_await getAsync();
+  }
+
+  Task<> awaitAsync() {
+    value = co_await getAwaitableAsync();
   }
 
 private:
   [[nodiscard]]
   Task<bool> getAsync() const {
+    co_return true;
+  }
+
+  [[nodiscard]]
+  Task<bool> getAwaitableAsync() const {
     Awaitable awaitable(executor);
     co_return co_await awaitable;
   }
 };
 
-TEST_F(TaskTest, ReturnsValue) {
-  testAsync();
+TEST_F(TaskTest, Return) {
+  returnAsync();
+  ASSERT_EQ(value, true);
+}
+
+TEST_F(TaskTest, Await) {
+  awaitAsync();
   executor->resume(true);
   ASSERT_EQ(value, true);
 }

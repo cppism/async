@@ -37,6 +37,7 @@ public:
 #ifdef CPPISM_TRACE
     std::cout << "Promise::return_void" << std::endl;
 #endif
+    _state->returns = true;
   }
 };
 

@@ -36,8 +36,13 @@ protected:
     returns = false;
   }
 
-  Task<> testAsync() {
+  Task<> testReturnAsync() {
     co_await doAsync();
+    returns = true;
+  }
+
+  Task<> testAwaitAsync() {
+    co_await doAwaitAsync();
     returns = true;
   }
 
@@ -45,13 +50,27 @@ private:
   [[nodiscard]]
   Task<> doAsync() {
     started = true;
+    co_return;
+  }
+
+  [[nodiscard]]
+  Task<> doAwaitAsync() {
+    started = true;
     finished = co_await Awaitable(executor);
     co_return;
   }
 };
 
-TEST_F(TaskVoidTest, Returns) {
-  testAsync();
+TEST_F(TaskVoidTest, Return) {
+  ASSERT_FALSE(started);
+  ASSERT_FALSE(returns);
+  testReturnAsync();
+  ASSERT_TRUE(started);
+  ASSERT_TRUE(returns);
+}
+
+TEST_F(TaskVoidTest, Await) {
+  testAwaitAsync();
   ASSERT_TRUE(started);
   ASSERT_FALSE(finished);
   ASSERT_FALSE(returns);
