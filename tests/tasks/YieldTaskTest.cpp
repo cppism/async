@@ -74,7 +74,7 @@ public:
 
 TEST_F(YieldTaskTest, Handling) {
   constexpr int loops = 3;
-  std::shared_ptr<Context> context(std::make_shared<Context>(executor, loops));
+  const std::shared_ptr<Context> context(std::make_shared<Context>(executor, loops));
   for (const int i : yieldAsync(context))
     ASSERT_EQ(i, context->getCurrent());
   ASSERT_EQ(context->getCurrent(), loops);

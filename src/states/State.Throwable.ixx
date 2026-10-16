@@ -12,6 +12,11 @@ struct State<Throwable<TResult>> : public StateBase {
       StateBase(),
       result(std::unexpected<std::exception_ptr>(nullptr)) {
   }
+
+  [[nodiscard]]
+  bool isReady() const override {
+    return result.has_value() || result.error() != nullptr;
+  }
 };
 
 }

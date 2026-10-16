@@ -16,6 +16,11 @@ struct YieldState : public StateBase {
       yieldHandle(std::coroutine_handle<>::from_address(nullptr)),
       context(std::move(context)) {
   }
+
+  [[nodiscard]]
+  constexpr bool isReady() const override {
+    return false;
+  }
 };
 
 }

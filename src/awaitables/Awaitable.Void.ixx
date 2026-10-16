@@ -14,14 +14,6 @@ public:
       _state(std::move(state)) {
   }
 
-  [[nodiscard]]
-  bool await_ready() const {
-#ifdef CPPISM_TRACE
-    std::cout << "Awaitable::await_ready" << std::endl;
-#endif
-    return _state->returns;
-  }
-
   void await_resume() const {
 #ifdef CPPISM_TRACE
     std::cout << "Awaitable::await_resume" << std::endl;

@@ -15,14 +15,6 @@ public:
   }
 
   [[nodiscard]]
-  bool await_ready() const {
-#ifdef CPPISM_TRACE
-    std::cout << "Awaitable<Throwable>::await_ready" << std::endl;
-#endif
-    return _state->result.has_value();
-  }
-
-  [[nodiscard]]
   Throwable<> await_resume() const {
 #ifdef CPPISM_TRACE
     std::cout << "Awaitable<Throwable>::await_resume" << std::endl;

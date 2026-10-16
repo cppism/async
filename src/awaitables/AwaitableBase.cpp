@@ -9,6 +9,14 @@ AwaitableBase::AwaitableBase(std::shared_ptr<StateBase> state) :
 #endif
 }
 
+[[nodiscard]]
+bool AwaitableBase::await_ready() {
+#ifdef CPPISM_TRACE
+  std::cout << "AwaitableBase::await_ready" << std::endl;
+#endif
+  return _state->isReady();
+}
+
 void AwaitableBase::await_suspend(std::coroutine_handle<> handle) const {
 #ifdef CPPISM_TRACE
   std::cout << "AwaitableBase::await_suspend" << std::endl;

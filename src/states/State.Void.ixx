@@ -5,11 +5,22 @@ namespace cppism::async {
 
 template <>
 struct State<void> : public StateBase {
-  bool returns;
+private:
+  bool _isReady;
 
+public:
   State() :
       StateBase(),
-      returns(false) {
+      _isReady(false) {
+  }
+
+  [[nodiscard]]
+  bool isReady() const override {
+    return _isReady;
+  }
+
+  void markAsReady() {
+    _isReady = true;
   }
 };
 
