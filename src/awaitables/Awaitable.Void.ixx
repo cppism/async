@@ -6,19 +6,19 @@ namespace cppism::async {
 
 template <>
 class Awaitable<void> : public AwaitableBase {
-  const std::shared_ptr<State<>> _state;
+    const std::shared_ptr<State<>> _state;
 
-public:
-  explicit Awaitable(std::shared_ptr<State<>> state) :
-      AwaitableBase(state),
-      _state(std::move(state)) {
-  }
+  public:
+    explicit Awaitable(std::shared_ptr<State<>> state) :
+        AwaitableBase(state),
+        _state(std::move(state)) {
+    }
 
-  void await_resume() const {
+    void await_resume() const {
 #ifdef CPPISM_TRACE
-    std::cout << "Awaitable::await_resume" << std::endl;
+        std::cout << "Awaitable::await_resume" << std::endl;
 #endif
-  }
+    }
 };
 
 }

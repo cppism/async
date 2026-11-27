@@ -7,75 +7,75 @@ namespace cppism::async {
 
 export template <typename TResult = void>
 class YieldTask {
-  class Iterator {
-    std::shared_ptr<YieldState<TResult>> _state;
+    class Iterator {
+        std::shared_ptr<YieldState<TResult>> _state;
+
+      public:
+        explicit Iterator(std::shared_ptr<YieldState<TResult>> state) :
+            _state(std::move(state)) {
+#ifdef CPPISM_TRACE
+            std::cout << "YieldTask::Iterator::ctor" << std::endl;
+#endif
+        }
+
+        TResult operator*() const {
+#ifdef CPPISM_TRACE
+            std::cout << "YieldTask::Iterator::operator::*" << std::endl;
+#endif
+            return _state->current.value();
+        }
+
+        Iterator &operator++() {
+#ifdef CPPISM_TRACE
+            std::cout << "YieldTask::Iterator::operator::++" << std::endl;
+#endif
+            _state->current.reset();
+            _state->yieldHandle.resume();
+            return *this;
+        }
+
+        bool operator!=(const std::default_sentinel_t & /*unused*/) const {
+#ifdef CPPISM_TRACE
+            std::cout << "YieldTask::Iterator::operator::!=" << std::endl;
+#endif
+            do {
+                if (_state->current.has_value())
+                    return true;
+            } while (_state->context->onWait());
+            return false;
+        }
+    };
 
   public:
-    explicit Iterator(std::shared_ptr<YieldState<TResult>> state) :
+    using promise_type = YieldPromise<YieldTask, TResult>;
+
+  private:
+    const std::shared_ptr<YieldState<TResult>> _state;
+
+  public:
+    explicit YieldTask(std::shared_ptr<YieldState<TResult>> state) :
         _state(std::move(state)) {
 #ifdef CPPISM_TRACE
-      std::cout << "YieldTask::Iterator::ctor" << std::endl;
+        std::cout << "YieldTask::ctor" << std::endl;
 #endif
     }
 
-    TResult operator*() const {
+    Awaitable<TResult> operator co_await() const {
 #ifdef CPPISM_TRACE
-      std::cout << "YieldTask::Iterator::operator::*" << std::endl;
+        std::cout << "YieldTask::operator::co_await" << std::endl;
 #endif
-      return _state->current.value();
+        return Awaitable<TResult>(_state);
     }
 
-    Iterator &operator++() {
-#ifdef CPPISM_TRACE
-      std::cout << "YieldTask::Iterator::operator::++" << std::endl;
-#endif
-      _state->current.reset();
-      _state->yieldHandle.resume();
-      return *this;
+    [[nodiscard]]
+    Iterator begin() const noexcept {
+        return Iterator(_state);
     }
 
-    bool operator!=(const std::default_sentinel_t & /*unused*/) const {
-#ifdef CPPISM_TRACE
-      std::cout << "YieldTask::Iterator::operator::!=" << std::endl;
-#endif
-      do {
-        if (_state->current.has_value())
-          return true;
-      } while (_state->context->onWait());
-      return false;
+    [[nodiscard]]
+    std::default_sentinel_t end() noexcept {
+        return std::default_sentinel;
     }
-  };
-
-public:
-  using promise_type = YieldPromise<YieldTask, TResult>;
-
-private:
-  const std::shared_ptr<YieldState<TResult>> _state;
-
-public:
-  explicit YieldTask(std::shared_ptr<YieldState<TResult>> state) :
-      _state(std::move(state)) {
-#ifdef CPPISM_TRACE
-    std::cout << "YieldTask::ctor" << std::endl;
-#endif
-  }
-
-  Awaitable<TResult> operator co_await() const {
-#ifdef CPPISM_TRACE
-    std::cout << "YieldTask::operator::co_await" << std::endl;
-#endif
-    return Awaitable<TResult>(_state);
-  }
-
-  [[nodiscard]]
-  Iterator begin() const noexcept {
-    return Iterator(_state);
-  }
-
-  [[nodiscard]]
-  std::default_sentinel_t end() noexcept {
-    return std::default_sentinel;
-  }
 };
 
 }

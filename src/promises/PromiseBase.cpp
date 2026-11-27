@@ -5,22 +5,22 @@ namespace cppism::async {
 PromiseBase::PromiseBase(std::shared_ptr<StateBase> state) :
     _state(std::move(state)) {
 #ifdef CPPISM_TRACE
-  std::cout << "PromiseBase::ctor" << std::endl;
+    std::cout << "PromiseBase::ctor" << std::endl;
 #endif
 }
 
 std::suspend_never PromiseBase::initial_suspend() noexcept {
 #ifdef CPPISM_TRACE
-  std::cout << "PromiseBase::initial_suspend" << std::endl;
+    std::cout << "PromiseBase::initial_suspend" << std::endl;
 #endif
-  return std::suspend_never();
+    return std::suspend_never();
 }
 
 FinalAwaitable PromiseBase::final_suspend() const noexcept {
 #ifdef CPPISM_TRACE
-  std::cout << "PromiseBase::final_suspend" << std::endl;
+    std::cout << "PromiseBase::final_suspend" << std::endl;
 #endif
-  return FinalAwaitable(_state->outerHandle);
+    return FinalAwaitable(_state->outerHandle);
 }
 
 }

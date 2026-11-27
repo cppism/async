@@ -13,87 +13,94 @@ using cppism::async::tests::TestException;
 namespace {
 
 enum class ThrowIn : std::uint8_t {
-  Never,
-  Function,
-  Awaitable,
+    Never,
+    Function,
+    Awaitable,
 };
 
 struct TestResults {
-  std::optional<ThrowIn> value;
-  bool isExceptionCatched;
+    std::optional<ThrowIn> value;
+    bool isExceptionCatched;
 
-  TestResults() :
-      value(),
-      isExceptionCatched(false) {
-  }
+    TestResults() :
+        value(),
+        isExceptionCatched(false) {
+    }
 
-  TestResults(std::optional<ThrowIn> value, bool isExceptionCatched) :
-      value(value),
-      isExceptionCatched(isExceptionCatched) {
-  }
+    TestResults(
+        std::optional<ThrowIn> value,
+        bool isExceptionCatched
+    ) :
+        value(value),
+        isExceptionCatched(isExceptionCatched) {
+    }
 
-  bool operator==(const TestResults &other) const {
-    return value == other.value && isExceptionCatched == other.isExceptionCatched;
-  }
+    bool operator==(const TestResults &other) const {
+        return value == other.value && isExceptionCatched == other.isExceptionCatched;
+    }
 };
 
 struct TestParam {
-  ThrowIn throwIn;
-  TestResults expected;
+    ThrowIn throwIn;
+    TestResults expected;
 };
 
 class Awaitable : public AwaitableBase<ThrowIn> {
-public:
-  explicit Awaitable(std::shared_ptr<Executor<ThrowIn>> executor) :
-      AwaitableBase(std::move(executor)) {
-  }
+  public:
+    explicit Awaitable(std::shared_ptr<Executor<ThrowIn>> executor) :
+        AwaitableBase(std::move(executor)) {
+    }
 
-  [[nodiscard]]
-  ThrowIn await_resume() const {
-    if (_result == ThrowIn::Awaitable)
-      throw TestException();
-    return _result;
-  }
+    [[nodiscard]]
+    ThrowIn await_resume() const {
+        if (_result == ThrowIn::Awaitable)
+            throw TestException();
+        return _result;
+    }
 };
 
 class TaskThrowableTest : public testing::TestWithParam<TestParam> {
-protected:
-  std::shared_ptr<Executor<ThrowIn>> executor;
-  TestResults results;
+  protected:
+    std::shared_ptr<Executor<ThrowIn>> executor;
+    TestResults results;
 
-  void SetUp() override {
-    executor = std::make_shared<Executor<ThrowIn>>();
-    results = TestResults();
-  }
-
-  Task<> testAsync() {
-    try {
-      results.value = co_await getAsync();
-    } catch (const TestException &) {
-      results.isExceptionCatched = true;
+    void SetUp() override {
+        executor = std::make_shared<Executor<ThrowIn>>();
+        results = TestResults();
     }
-  }
 
-private:
-  [[nodiscard]]
-  Task<Throwable<ThrowIn>> getAsync() const {
-    Awaitable awaitable(executor);
-    const ThrowIn result(co_await awaitable);
-    if (result == ThrowIn::Function)
-      throw TestException();
-    co_return result;
-  }
+    Task<> testAsync() {
+        try {
+            results.value = co_await getAsync();
+        } catch (const TestException &) {
+            results.isExceptionCatched = true;
+        }
+    }
+
+  private:
+    [[nodiscard]]
+    Task<Throwable<ThrowIn>> getAsync() const {
+        Awaitable awaitable(executor);
+        const ThrowIn result(co_await awaitable);
+        if (result == ThrowIn::Function)
+            throw TestException();
+        co_return result;
+    }
 };
 
-TEST_P(TaskThrowableTest, Handling) {
-  const auto [throwIn, expected](GetParam());
-  testAsync();
-  executor->resume(throwIn);
-  ASSERT_EQ(results, expected);
+TEST_P(
+    TaskThrowableTest,
+    Handling
+) {
+    const auto [throwIn, expected](GetParam());
+    testAsync();
+    executor->resume(throwIn);
+    ASSERT_EQ(results, expected);
 }
 
 INSTANTIATE_TEST_SUITE_P(
-    ThrowCases, TaskThrowableTest,
+    ThrowCases,
+    TaskThrowableTest,
     testing::Values(
         TestParam(ThrowIn::Never, TestResults(ThrowIn::Never, false)),
         TestParam(ThrowIn::Function, TestResults(std::nullopt, true)),

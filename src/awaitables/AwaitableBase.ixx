@@ -4,15 +4,15 @@ import :states.StateBase;
 namespace cppism::async {
 
 class AwaitableBase {
-  std::shared_ptr<StateBase> _state;
+    std::shared_ptr<StateBase> _state;
 
-public:
-  explicit AwaitableBase(std::shared_ptr<StateBase> state);
+  public:
+    explicit AwaitableBase(std::shared_ptr<StateBase> state);
 
-  [[nodiscard]]
-  bool await_ready();
+    [[nodiscard]]
+    bool await_ready();
 
-  void await_suspend(std::coroutine_handle<> handle) const;
+    void await_suspend(std::coroutine_handle<> handle) const;
 };
 
 }

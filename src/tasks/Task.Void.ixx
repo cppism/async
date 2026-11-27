@@ -7,26 +7,26 @@ namespace cppism::async {
 
 template <>
 class Task<void> {
-public:
-  using promise_type = Promise<Task, void>;
+  public:
+    using promise_type = Promise<Task, void>;
 
-private:
-  const std::shared_ptr<State<>> _state;
+  private:
+    const std::shared_ptr<State<>> _state;
 
-public:
-  explicit Task(std::shared_ptr<State<>> state) :
-      _state(std::move(state)) {
+  public:
+    explicit Task(std::shared_ptr<State<>> state) :
+        _state(std::move(state)) {
 #ifdef CPPISM_TRACE
-    std::cout << "Task::ctor" << std::endl;
+        std::cout << "Task::ctor" << std::endl;
 #endif
-  }
+    }
 
-  Awaitable<> operator co_await() const {
+    Awaitable<> operator co_await() const {
 #ifdef CPPISM_TRACE
-    std::cout << "Task::operator::co_await" << std::endl;
+        std::cout << "Task::operator::co_await" << std::endl;
 #endif
-    return Awaitable<>(_state);
-  }
+        return Awaitable<>(_state);
+    }
 };
 
 }

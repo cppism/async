@@ -5,17 +5,17 @@ namespace cppism::async {
 
 template <typename TResult = void>
 struct State : public StateBase {
-  std::optional<TResult> result;
+    std::optional<TResult> result;
 
-  State() :
-      StateBase(),
-      result(std::nullopt) {
-  }
+    State() :
+        StateBase(),
+        result(std::nullopt) {
+    }
 
-  [[nodiscard]]
-  bool isReady() const override {
-    return result.has_value();
-  }
+    [[nodiscard]]
+    bool isReady() const override {
+        return result.has_value();
+    }
 };
 
 }

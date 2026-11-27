@@ -8,7 +8,7 @@ endif ()
 enable_testing()
 
 set(PROJECT_GROUP_NAME "cppism")
-include(artifact.cmake)
+include(CMakeArtifact.cmake)
 project(
         "${PROJECT_GROUP_NAME}.${PROJECT_ARTIFACT_NAME}"
         VERSION ${PROJECT_ARTIFACT_VERSION}

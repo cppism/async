@@ -5,22 +5,22 @@ import std;
 namespace cppism::async {
 
 struct StateBase {
-  std::optional<std::coroutine_handle<>> outerHandle;
+    std::optional<std::coroutine_handle<>> outerHandle;
 
-  StateBase();
+    StateBase();
 
-  StateBase(const StateBase &other);
+    StateBase(const StateBase &other);
 
-  StateBase(StateBase &&other) noexcept;
+    StateBase(StateBase &&other) noexcept;
 
-  StateBase &operator=(const StateBase &other);
+    StateBase &operator=(const StateBase &other);
 
-  StateBase &operator=(StateBase &&other) noexcept;
+    StateBase &operator=(StateBase &&other) noexcept;
 
-  virtual ~StateBase() = default;
+    virtual ~StateBase() = default;
 
-  [[nodiscard]]
-  virtual bool isReady() const = 0;
+    [[nodiscard]]
+    virtual bool isReady() const = 0;
 };
 
 }
