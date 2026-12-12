@@ -5,6 +5,8 @@ import std;
 namespace cppism::async {
 
 struct StateBase {
+    bool isReady;
+    std::exception_ptr exception;
     std::optional<std::coroutine_handle<>> outerHandle;
 
     StateBase();
@@ -18,9 +20,6 @@ struct StateBase {
     StateBase &operator=(StateBase &&other) noexcept;
 
     virtual ~StateBase() = default;
-
-    [[nodiscard]]
-    virtual bool isReady() const = 0;
 };
 
 }

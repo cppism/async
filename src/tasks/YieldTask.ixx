@@ -22,6 +22,8 @@ class YieldTask {
 #ifdef CPPISM_TRACE
             std::cout << "YieldTask::Iterator::operator::*" << std::endl;
 #endif
+            if (_state->exception)
+                std::rethrow_exception(_state->exception);
             return _state->current.value();
         }
 
@@ -29,6 +31,8 @@ class YieldTask {
 #ifdef CPPISM_TRACE
             std::cout << "YieldTask::Iterator::operator::++" << std::endl;
 #endif
+            _state->isReady = false;
+            _state->exception = nullptr;
             _state->current.reset();
             _state->yieldHandle.resume();
             return *this;
@@ -39,9 +43,9 @@ class YieldTask {
             std::cout << "YieldTask::Iterator::operator::!=" << std::endl;
 #endif
             do {
-                if (_state->current.has_value())
+                if (_state->isReady)
                     return true;
-            } while (_state->context->onWait());
+            } while (_state->context->suspend());
             return false;
         }
     };

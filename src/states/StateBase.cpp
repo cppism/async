@@ -3,6 +3,8 @@ module cppism.async;
 namespace cppism::async {
 
 StateBase::StateBase() :
+    isReady(false),
+    exception(nullptr),
     outerHandle(std::nullopt) {
 }
 

@@ -5,7 +5,6 @@ import cppism.async;
 import cppism.async.tests;
 
 using cppism::async::Task;
-using cppism::async::Throwable;
 using cppism::async::tests::AwaitableBase;
 using cppism::async::tests::Executor;
 using cppism::async::tests::TestException;
@@ -24,27 +23,27 @@ class Awaitable : public AwaitableBase<bool> {
     }
 };
 
-class TaskThrowableVoidTest : public testing::TestWithParam<bool> {
+class TaskVoidExceptionTest : public testing::TestWithParam<bool> {
   protected:
     std::shared_ptr<Executor<bool>> executor;
-    bool isExceptionCatched;
+    bool isExceptionCaugth;
 
     void SetUp() override {
         executor = std::make_shared<Executor<bool>>();
-        isExceptionCatched = false;
+        isExceptionCaugth = false;
     }
 
     Task<> testAsync() {
         try {
-            (co_await doAsync()).verify();
+            (co_await doAsync());
         } catch (const TestException &) {
-            isExceptionCatched = true;
+            isExceptionCaugth = true;
         }
     }
 
   private:
     [[nodiscard]]
-    Task<Throwable<>> doAsync() const {
+    Task<> doAsync() const {
         if (co_await Awaitable(executor))
             throw TestException();
         co_return;
@@ -52,19 +51,19 @@ class TaskThrowableVoidTest : public testing::TestWithParam<bool> {
 };
 
 TEST_P(
-    TaskThrowableVoidTest,
+    TaskVoidExceptionTest,
     CatchesException
 ) {
     const bool expected(GetParam());
     testAsync();
-    ASSERT_FALSE(isExceptionCatched);
+    ASSERT_FALSE(isExceptionCaugth);
     executor->resume(expected);
-    ASSERT_EQ(isExceptionCatched, expected);
+    ASSERT_EQ(isExceptionCaugth, expected);
 }
 
 INSTANTIATE_TEST_SUITE_P(
     ThrowCases,
-    TaskThrowableVoidTest,
+    TaskVoidExceptionTest,
     testing::Values(false, true)
 );
 

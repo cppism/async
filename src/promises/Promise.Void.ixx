@@ -26,18 +26,11 @@ class Promise<TTask, void> : public PromiseBase {
         return TTask<void>(_state);
     }
 
-    void unhandled_exception() {
-#ifdef CPPISM_TRACE
-        std::cout << "Promise::unhandled_exception" << std::endl;
-#endif
-        std::rethrow_exception(std::current_exception());
-    }
-
     void return_void() {
 #ifdef CPPISM_TRACE
         std::cout << "Promise::return_void" << std::endl;
 #endif
-        _state->markAsReady();
+        _state->isReady = true;
     }
 };
 

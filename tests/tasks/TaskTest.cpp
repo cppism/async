@@ -42,7 +42,7 @@ class TaskTest : public testing::Test {
 
   private:
     [[nodiscard]]
-    Task<bool> getAsync() const {
+    static Task<bool> getAsync() {
         co_return true;
     }
 

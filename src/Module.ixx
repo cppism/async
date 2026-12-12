@@ -4,6 +4,4 @@ export import :promises;
 export import :states;
 export import :tasks;
 export import :FinalAwaitable;
-export import :Throwable;
-export import :YieldAwaitable;
 export import :YieldContext;

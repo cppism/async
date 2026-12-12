@@ -5,7 +5,6 @@ import cppism.async;
 import cppism.async.tests;
 
 using cppism::async::Task;
-using cppism::async::Throwable;
 using cppism::async::tests::AwaitableBase;
 using cppism::async::tests::Executor;
 using cppism::async::tests::TestException;
@@ -20,23 +19,23 @@ enum class ThrowIn : std::uint8_t {
 
 struct TestResults {
     std::optional<ThrowIn> value;
-    bool isExceptionCatched;
+    bool isExceptionCaught;
 
     TestResults() :
         value(),
-        isExceptionCatched(false) {
+        isExceptionCaught(false) {
     }
 
     TestResults(
         std::optional<ThrowIn> value,
-        bool isExceptionCatched
+        bool isExceptionCaught
     ) :
         value(value),
-        isExceptionCatched(isExceptionCatched) {
+        isExceptionCaught(isExceptionCaught) {
     }
 
     bool operator==(const TestResults &other) const {
-        return value == other.value && isExceptionCatched == other.isExceptionCatched;
+        return value == other.value && isExceptionCaught == other.isExceptionCaught;
     }
 };
 
@@ -59,7 +58,7 @@ class Awaitable : public AwaitableBase<ThrowIn> {
     }
 };
 
-class TaskThrowableTest : public testing::TestWithParam<TestParam> {
+class TaskExceptionTest : public testing::TestWithParam<TestParam> {
   protected:
     std::shared_ptr<Executor<ThrowIn>> executor;
     TestResults results;
@@ -73,13 +72,13 @@ class TaskThrowableTest : public testing::TestWithParam<TestParam> {
         try {
             results.value = co_await getAsync();
         } catch (const TestException &) {
-            results.isExceptionCatched = true;
+            results.isExceptionCaught = true;
         }
     }
 
   private:
     [[nodiscard]]
-    Task<Throwable<ThrowIn>> getAsync() const {
+    Task<ThrowIn> getAsync() const {
         Awaitable awaitable(executor);
         const ThrowIn result(co_await awaitable);
         if (result == ThrowIn::Function)
@@ -89,7 +88,7 @@ class TaskThrowableTest : public testing::TestWithParam<TestParam> {
 };
 
 TEST_P(
-    TaskThrowableTest,
+    TaskExceptionTest,
     Handling
 ) {
     const auto [throwIn, expected](GetParam());
@@ -100,7 +99,7 @@ TEST_P(
 
 INSTANTIATE_TEST_SUITE_P(
     ThrowCases,
-    TaskThrowableTest,
+    TaskExceptionTest,
     testing::Values(
         TestParam(ThrowIn::Never, TestResults(ThrowIn::Never, false)),
         TestParam(ThrowIn::Function, TestResults(std::nullopt, true)),

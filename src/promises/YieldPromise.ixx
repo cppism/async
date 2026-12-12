@@ -1,5 +1,5 @@
 export module cppism.async:promises.YieldPromise;
-import :YieldAwaitable;
+import :awaitables.YieldAwaitable;
 import :promises.PromiseBase;
 import :states.YieldState;
 
@@ -15,14 +15,6 @@ class YieldPromise : public PromiseBase {
     }
 
   public:
-    template <typename... Args>
-    YieldPromise(
-        std::shared_ptr<YieldContext> context,
-        Args... /*unused*/
-    ) :
-        YieldPromise(std::make_shared<YieldState<TResult>>(std::move(context))) {
-    }
-
     template <typename T, typename... Args>
     YieldPromise(
         const T & /*unused*/,
@@ -32,6 +24,14 @@ class YieldPromise : public PromiseBase {
         YieldPromise(std::move(context)) {
     }
 
+    template <typename... Args>
+    explicit YieldPromise(
+        std::shared_ptr<YieldContext> context,
+        Args... /*unused*/
+    ) :
+        YieldPromise(std::make_shared<YieldState<TResult>>(std::move(context))) {
+    }
+
     TTask<TResult> get_return_object() {
 #ifdef CPPISM_TRACE
         std::cout << "YieldPromise::get_return_object" << std::endl;
@@ -39,18 +39,12 @@ class YieldPromise : public PromiseBase {
         return TTask<TResult>(_state);
     }
 
-    void unhandled_exception() {
-#ifdef CPPISM_TRACE
-        std::cout << "YieldPromise::unhandled_exception" << std::endl;
-#endif
-        std::rethrow_exception(std::current_exception());
-    }
-
     YieldAwaitable<TResult> yield_value(TResult value) {
 #ifdef CPPISM_TRACE
         std::cout << "YieldPromise::yield_value" << std::endl;
 #endif
         _state->current.emplace(std::move(value));
+        _state->isReady = true;
         return YieldAwaitable<TResult>(_state);
     }
 };

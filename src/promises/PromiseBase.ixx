@@ -16,6 +16,8 @@ class PromiseBase {
 
     [[nodiscard]]
     FinalAwaitable final_suspend() const noexcept;
+
+    void unhandled_exception();
 };
 
 }

@@ -11,11 +11,6 @@ struct State : public StateBase {
         StateBase(),
         result(std::nullopt) {
     }
-
-    [[nodiscard]]
-    bool isReady() const override {
-        return result.has_value();
-    }
 };
 
 }

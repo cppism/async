@@ -23,4 +23,12 @@ FinalAwaitable PromiseBase::final_suspend() const noexcept {
     return FinalAwaitable(_state->outerHandle);
 }
 
+void PromiseBase::unhandled_exception() {
+#ifdef CPPISM_TRACE
+    std::cout << "PromiseBase::unhandled_exception" << std::endl;
+#endif
+    _state->exception = std::current_exception();
+    _state->isReady = true;
+}
+
 }

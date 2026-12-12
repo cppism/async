@@ -19,6 +19,8 @@ class Awaitable : public AwaitableBase {
 #ifdef CPPISM_TRACE
         std::cout << "Awaitable<>::await_resume" << std::endl;
 #endif
+        if (_state->exception)
+            std::rethrow_exception(_state->exception);
         return std::move(_state->result.value());
     }
 };

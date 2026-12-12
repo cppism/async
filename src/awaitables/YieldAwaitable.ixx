@@ -1,4 +1,4 @@
-export module cppism.async:YieldAwaitable;
+export module cppism.async:awaitables.YieldAwaitable;
 import :states.YieldState;
 
 namespace cppism::async {
@@ -34,6 +34,8 @@ class YieldAwaitable {
 #ifdef CPPISM_TRACE
         std::cout << "YieldAwaitable<>::await_resume" << std::endl;
 #endif
+        if (_state->exception)
+            std::rethrow_exception(_state->exception);
     }
 };
 

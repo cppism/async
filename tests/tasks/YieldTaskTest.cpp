@@ -49,11 +49,12 @@ class Context : public YieldContext {
     }
 
     [[nodiscard]]
-    bool onWait() override {
-        if (!isActive())
-            return false;
-        _executor->resume(++_current);
-        return true;
+    bool suspend() override {
+        if (isActive()) {
+            _executor->resume(++_current);
+            return true;
+        }
+        return false;
     }
 };
 
@@ -66,7 +67,7 @@ class YieldTaskTest : public testing::Test {
     }
 
     [[nodiscard]]
-    YieldTask<int> yieldAsync(std::shared_ptr<Context> context) const {
+    YieldTask<int> yieldAsync(const std::shared_ptr<Context> context) const {
         while (context->isActive()) {
             Awaitable awaitable(executor);
             const int result(co_await awaitable);

@@ -16,7 +16,7 @@ export class YieldContext {
 
     virtual ~YieldContext();
 
-    virtual bool onWait() = 0;
+    virtual bool suspend() = 0;
 };
 
 }
