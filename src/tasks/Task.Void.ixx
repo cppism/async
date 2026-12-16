@@ -3,10 +3,8 @@ import :awaitables.Awaitable.Void;
 import :states.State.Void;
 import :tasks.Task;
 
-namespace cppism::async {
-
 template <>
-class Task<void> {
+class cppism::async::Task<void> {
   public:
     using promise_type = Promise<Task, void>;
 
@@ -28,5 +26,3 @@ class Task<void> {
         return Awaitable<>(_state);
     }
 };
-
-}

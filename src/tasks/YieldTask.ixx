@@ -77,7 +77,7 @@ class YieldTask {
     }
 
     [[nodiscard]]
-    std::default_sentinel_t end() noexcept {
+    std::default_sentinel_t end() const noexcept {
         return std::default_sentinel;
     }
 };

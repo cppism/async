@@ -2,10 +2,8 @@ export module cppism.async:awaitables.Awaitable.Void;
 import :awaitables.Awaitable;
 import :states.State.Void;
 
-namespace cppism::async {
-
 template <>
-class Awaitable<void> : public AwaitableBase {
+class cppism::async::Awaitable<void> : public AwaitableBase {
     const std::shared_ptr<State<>> _state;
 
   public:
@@ -22,5 +20,3 @@ class Awaitable<void> : public AwaitableBase {
             std::rethrow_exception(_state->exception);
     }
 };
-
-}

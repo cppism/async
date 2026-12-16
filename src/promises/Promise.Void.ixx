@@ -2,10 +2,8 @@ export module cppism.async:promises.Promise.Void;
 import :promises.Promise;
 import :states.State.Void;
 
-namespace cppism::async {
-
 template <template <typename> typename TTask>
-class Promise<TTask, void> : public PromiseBase {
+class cppism::async::Promise<TTask, void> : public PromiseBase {
     const std::shared_ptr<State<>> _state;
 
     explicit Promise(std::shared_ptr<State<>> state) :
@@ -33,5 +31,3 @@ class Promise<TTask, void> : public PromiseBase {
         _state->isReady = true;
     }
 };
-
-}
