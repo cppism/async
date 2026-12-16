@@ -1,8 +1,8 @@
-export module cppism.async.tests:TestException;
+export module cppism.async.test:TestException;
 
 import std;
 
-namespace cppism::async::tests {
+namespace cppism::async::test {
 
 export class TestException : public std::exception {
   public:

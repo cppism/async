@@ -1,8 +1,8 @@
-export module cppism.async.tests:Executor;
+export module cppism.async.test:Executor;
 
 import std;
 
-namespace cppism::async::tests {
+namespace cppism::async::test {
 
 export template <typename TResult>
 class Executor {

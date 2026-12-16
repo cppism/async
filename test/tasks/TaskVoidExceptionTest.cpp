@@ -2,12 +2,12 @@
 
 import std;
 import cppism.async;
-import cppism.async.tests;
+import cppism.async.test;
 
 using cppism::async::Task;
-using cppism::async::tests::AwaitableBase;
-using cppism::async::tests::Executor;
-using cppism::async::tests::TestException;
+using cppism::async::test::AwaitableBase;
+using cppism::async::test::Executor;
+using cppism::async::test::TestException;
 
 namespace {
 

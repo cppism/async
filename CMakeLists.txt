@@ -25,9 +25,9 @@ set_target_properties(
 target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_23)
 add_subdirectory(src)
 
-set(TESTS_PROJECT_NAME ${PROJECT_NAME}.tests)
+set(TESTS_PROJECT_NAME ${PROJECT_NAME}.test)
 add_executable(${TESTS_PROJECT_NAME})
-add_subdirectory(tests)
+add_subdirectory(test)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)

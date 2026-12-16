@@ -1,9 +1,9 @@
-export module cppism.async.tests:AwaitableBase;
+export module cppism.async.test:AwaitableBase;
 import :Executor;
 
 import std;
 
-namespace cppism::async::tests {
+namespace cppism::async::test {
 
 export template <typename T>
 class AwaitableBase {
